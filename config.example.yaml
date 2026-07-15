@@ -1,0 +1,23 @@
+# Hermes Agent config.yaml — Round-Robin Proxy Setup
+# Copy relevant sections to ~/.hermes/config.yaml
+
+custom_providers:
+  - name: RR-Proxy
+    base_url: http://127.0.0.1:20428/v1
+    model: aisa/deepseek-v4-pro
+    api_key: dummy
+
+model:
+  default: aisa/deepseek-v4-pro
+  provider: custom:RR-Proxy
+
+fallback_providers:
+  - provider: custom:RR-Proxy
+    model: aisa/claude-sonnet-5
+    base_url: http://127.0.0.1:20428/v1
+  - provider: custom:RR-Proxy
+    model: bai/minimax-m3
+    base_url: http://127.0.0.1:20428/v1
+  - provider: custom:RR-Proxy
+    model: aisa/claude-fable-5
+    base_url: http://127.0.0.1:20428/v1
