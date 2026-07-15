@@ -1,0 +1,2 @@
+# Empty by design — this project has zero external dependencies.
+# Python 3.8+ stdlib only.

@@ -1,23 +1,28 @@
 # Hermes Agent config.yaml — Round-Robin Proxy Setup
 # Copy relevant sections to ~/.hermes/config.yaml
 
+# ── Custom provider: RR-Proxy ────────────────────────────
+# The proxy listens on 127.0.0.1:20428 and accepts any non-empty api_key
+# (it ignores the key value and uses its own from rr_proxy_state.json).
 custom_providers:
   - name: RR-Proxy
     base_url: http://127.0.0.1:20428/v1
     model: aisa/deepseek-v4-pro
     api_key: dummy
 
+# ── Default model ────────────────────────────────────────
+# `model.default` uses the `provider/model` namespace from the proxy.
 model:
   default: aisa/deepseek-v4-pro
   provider: custom:RR-Proxy
+  timeout: 120  # upstream is sometimes slow on long contexts
 
+# ── Fallback chain ──────────────────────────────────────
+# Tried in order if the default fails. Each entry overrides `model.default`.
 fallback_providers:
   - provider: custom:RR-Proxy
     model: aisa/claude-sonnet-5
-    base_url: http://127.0.0.1:20428/v1
   - provider: custom:RR-Proxy
     model: bai/minimax-m3
-    base_url: http://127.0.0.1:20428/v1
   - provider: custom:RR-Proxy
-    model: aisa/claude-fable-5
-    base_url: http://127.0.0.1:20428/v1
+    model: aisa/grok-4.5
